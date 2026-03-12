@@ -1,25 +1,68 @@
-import {Link} from "react-router-dom";
+import {NavLink} from "react-router-dom";
+import { useState, useEffect } from 'react'
 import logo from "../assets/logo.png";
 import "./Navbar.css"
 
 function Navbar() {
+
+    const [open, setOpen] = useState(false);
+
+    // cerrar menú si se agranda la pantalla
+    useEffect(() => {
+        const handleResize = () => {
+            if (window.innerWidth > 768) {
+                setOpen(false);
+            }
+        };
+
+        window.addEventListener("resize", handleResize);
+
+        return () => {
+            window.removeEventListener("resize", handleResize);
+        };
+    }, []);
+
     return (
         <nav className="navbar">
-            <div>
+            <div className="navbar-left">
                 <img src={logo} alt="Logo" className="navbar-logo" />
-                <span className="navbar-title">Mi portafolio</span>
+                <span className="navbar-title">Analitycs</span>
             </div>
 
-            <ul className="navbar-menu">
-                <li><Link to="/">Inicio</Link></li>
-                <li><Link to="/profile">Sobre Mi</Link></li>
-                <li><Link to="/projects">Proyectos</Link></li>
-                <li><Link to="/certifications">Certificaciones</Link></li>
-                <li><Link to="/contact">Contacto</Link></li>
+            <div
+                className={`navbar-toggle ${open ? 'open' : ''}`}
+                onClick={() => setOpen(!open)}
+                >
+                ☰    
+            </div>
+            <ul className={`navbar-menu ${open ? 'show' : ''}`}>
+                <li>
+                    <NavLink to="/" end onClick={() => setOpen(false)}>
+                        Inicio
+                    </NavLink>
+                </li>
+                <li>
+                    <NavLink to="/perfil" onClick={() => setOpen(false)}>
+                        Sobre mí
+                    </NavLink>
+                </li>
+                <li>
+                    <NavLink to="/proyectos" onClick={() => setOpen(false)}>
+                        Proyectos
+                    </NavLink>
+                </li>
+                <li>
+                    <NavLink to="/certificaciones" onClick={() => setOpen(false)}>
+                        Certificaciones
+                    </NavLink>
+                </li>
+                <li>
+                    <NavLink to="/contacto">
+                        Contacto
+                    </NavLink>
+                </li>
             </ul>
-
         </nav>
-    );
+    )
 }
-
 export default Navbar;
