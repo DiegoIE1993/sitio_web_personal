@@ -10,7 +10,7 @@ class ProfileSerializer(serializers.ModelSerializer):
         model = Profile
         fields = [
             'id','full_name','role','biography', 'profile_image',
-            'resume','github', 'linkedink', 'email'
+            'resume','github', 'linkedin', 'email'
         ]
         read_only_fields = ['id']
         
