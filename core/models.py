@@ -4,30 +4,36 @@ from django.db import models
 #--- Perlfil ---
 class Profile(models.Model):
     #Definicion de campos del modelo profile
-    full_name = models.CharField(max_length=100)
-    role = models.CharField(max_length=100, verbose_name="Profesional")
-    biography = models.TextField(verbose_name="Biography")
-    profile_image = models.ImageField(upload_to='profile/', blank=True, null=True)
-    resume = models.FileField(upload_to='resume/', blank=True, null=True)
-    github = models.URLField(blank=True, null=True)
-    linkedin = models.URLField(blank=True, null=True)
-    email = models.EmailField(blank=True, null=True)
-    #cv = acá va la hoja de vida
-    
+    full_name = models.CharField(max_length=100, verbose_name="Nombre Completo")
+    role = models.CharField(max_length=100, verbose_name="Profesión")
+    biography = models.TextField(verbose_name="Biografía")
+    profile_image = models.ImageField(upload_to='profile/', blank=True, null=True,verbose_name="Foto de Perfil")
+    resume = models.FileField(upload_to='resume/', blank=True, null=True, verbose_name="Hoja de Vida")
+    github = models.URLField(blank=True, null=True, verbose_name="GitHub")
+    linkedin = models.URLField(blank=True, null=True, verbose_name="LinkedIn")
+    email = models.EmailField(blank=True, null=True, verbose_name="Correo Electrónico")
+
+    class Meta:
+        verbose_name = "Perfil"
+        verbose_name_plural = "Perfil"
+
     def __str__(self):
         return self.full_name
+    
     
 #--- Proyectos ---
 class Project(models.Model):
     #Definición campos del modelo Project
-    title = models.CharField(max_length=200, verbose_name="Title")
-    description = models.TextField(verbose_name="Description")
-    image = models.ImageField(upload_to='proyectos/', blank=True, null=True, verbose_name="Image")
-    link = models.URLField(blank=True, null= True, verbose_name="Project Link")
-    created_at = models.DateTimeField(auto_now_add=True, verbose_name="Created At")
+    title = models.CharField(max_length=200, verbose_name="Título")
+    description = models.TextField(verbose_name="Descripción")
+    image = models.ImageField(upload_to='proyectos/', blank=True, null=True, verbose_name="Imagen")
+    link = models.URLField(blank=True, null= True, verbose_name="Enlace del Proyecto")
+    created_at = models.DateTimeField(auto_now_add=True, verbose_name="Fecha de Creación")
     
     class Meta:
         ordering = ['-created_at']
+        verbose_name = "Proyecto"
+        verbose_name_plural = "Proyectos"
         
     
     def __str__(self):
@@ -36,13 +42,15 @@ class Project(models.Model):
 #Certificaciones
 class Certification(models.Model):
     #Definicion de campos del modelo Certification
-    title = models.CharField(max_length=200)
-    institution = models.CharField(max_length=200)
-    date_obtained = models.DateField()
-    certificate_file = models.FileField(upload_to='certifications/', blank=True, null=True)
+    title = models.CharField(max_length=200, verbose_name="Título")
+    institution = models.CharField(max_length=200, verbose_name="Institución")
+    date_obtained = models.DateField(verbose_name="Fecha de Obtención")
+    certificate_file = models.FileField(upload_to='certifications/', blank=True, null=True, verbose_name="Archivo del Certificado")
     
     class Meta:
         ordering = ['-date_obtained']
+        verbose_name = "Certificación"
+        verbose_name_plural = "Certificaciones"
     
     def __str__(self):
         return f"{self.title} - {self.institution}"
@@ -51,14 +59,16 @@ class Certification(models.Model):
 # Mensaje de contacto ---
 class Message(models.Model):
     #Definicion de campos del modelo Message
-    name = models.CharField(max_length=100)
-    email = models.EmailField()
-    content = models.TextField()
-    created_at = models.DateTimeField(auto_now_add=True)
-    is_read = models.BooleanField(default=False)
+    name = models.CharField(max_length=100, verbose_name="Nombre")
+    email = models.EmailField(verbose_name="Correo Electrónico")
+    content = models.TextField(verbose_name="Mensaje")
+    created_at = models.DateTimeField(auto_now_add=True, verbose_name="Fecha")
+    is_read = models.BooleanField(default=False, verbose_name="Leído")
     
     class Meta:
         ordering = ['-created_at']
+        verbose_name = "Mensaje"
+        verbose_name_plural = "Mensajes"
     
     def __str__(self):
         return f"Mensaje de {self.name}"
