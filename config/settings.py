@@ -36,6 +36,7 @@ ALLOWED_HOSTS = []
 # Application definition
 
 INSTALLED_APPS = [
+    'unfold',
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
@@ -141,3 +142,9 @@ CORS_ALLOW_ALL_ORIGINS = True
 
 # Opcional: aumentar tamaño máximo de upload si vas a subir archivos grandes
 # DATA_UPLOAD_MAX_MEMORY_SIZE = 52428800  # 50 MB
+
+# Configuración del panel de administración (django-unfold)
+UNFOLD = {
+    "SITE_TITLE": "Portafolio Admin",
+    "SITE_HEADER": "Portafolio",
+}
