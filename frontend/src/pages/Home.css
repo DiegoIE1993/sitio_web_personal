@@ -28,7 +28,10 @@ TEXT
 }
 
 .hero-text span {
-    color: var(--primary);
+    background: linear-gradient(90deg, var(--primary), var(--primary-glow));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
 }
 
 .hero-text p {
