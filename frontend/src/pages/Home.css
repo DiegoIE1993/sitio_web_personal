@@ -4,11 +4,28 @@ HERO SECTION
 
 .hero {
     padding: 80px 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    top: -20%;
+    right: -10%;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(var(--primary-rgb), 0.25), transparent 70%);
+    filter: blur(80px);
+    pointer-events: none;
+    z-index: 0;
 }
 
 .hero-container {
     max-width: 1100px;
     margin: auto;
+    position: relative;
+    z-index: 1;
 
     display: grid;
     grid-template-columns: 1fr 1fr;
