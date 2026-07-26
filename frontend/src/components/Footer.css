@@ -14,11 +14,12 @@ FOOTER BASE
     margin: auto;
     padding: 0 1.5rem 2rem 1.5rem;
 
-    display: flex;
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
     gap: 40px;
-    flex-wrap: wrap;
+    
 }
+
 
 .footer h3, 
 .footer h4 {
@@ -126,3 +127,8 @@ LINKS
 }
 
 
+@media (max-width: 768px) {
+    .footer-container {
+        grid-template-columns: 1fr;
+    }
+}
