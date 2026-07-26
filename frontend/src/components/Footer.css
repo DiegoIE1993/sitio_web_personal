@@ -4,7 +4,7 @@ FOOTER BASE
 
 .footer {
     background-color: var(--bg-dark);
-    border-top: 1px solid rgba(0, 191, 255, 0.15);
+    border-top: 1px solid rgba(var(--primary-rgb), 0.15);
     padding-top: 2.5rem;
     margin-top: 4rem;
 }
@@ -96,7 +96,7 @@ LINKS
   .footer-bottom {
     text-align: center;
     padding: 1rem;
-    border-top: 1px solid rgba(0, 191, 255, 0.1);
+    border-top: 1px solid rgba(var(--primary-rgb), 0.1);
     font-size: 0.85rem;
     color: var(--text-muted);
   }
@@ -109,14 +109,14 @@ LINKS
     background-color: var(--bg-card);
     color: var(--primary);
 
-    border: 1px solid rgba(0, 191, 255, 0.2);
+    border: 1px solid rgba(var(--primary-rgb), 0.2);
     padding: 12px;
     border-radius: 50%;
 
     font-size: 1rem;
     cursor: pointer;
 
-    box-shadow: 0 0 10px rgba(0, 191, 255, 0.1);
+    box-shadow: 0 0 10px rgba(var(--primary-rgb), 0.1);
     transition: all 0.3s ease;
 }
 

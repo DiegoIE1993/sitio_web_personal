@@ -11,8 +11,11 @@ BASE FUTURISTA GLOBAL
 /* VARIABLES GLOBALES */
 :root {
     --primary: #00bfff;
+    --primary-rgb: 0, 191, 255;
     --primary-glow: #33ccff;
 
+    --secondary: #7f00ff;
+    --secondary-rgb: 127, 0, 255;
 
     --bg-dark: #0f1117;
     --bg-card: #1a1f2e;

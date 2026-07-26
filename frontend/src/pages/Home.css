@@ -74,8 +74,8 @@ BUTTONS
 }
 
 .btn-secondary:hover{
-    background: rgba(0, 191, 255, 0.1);
-    box-shadow: 0 0 10px rgba(0, 191, 255, 0.4);
+    background: rgba(var(--primary-rgb), 0.1);
+    box-shadow: 0 0 10px rgba(var(--primary-rgb), 0.4);
 }
 
 /* =============
@@ -93,7 +93,7 @@ TECH CARDS
     padding: 18px 22px;
 
     border-radius: 10px;
-    border: 1px solid rgba(0,191,255,0.2);
+    border: 1px solid rgba(var(--primary-rgb), 0.2);
 
     display: flex;
     
@@ -117,8 +117,8 @@ TECH CARDS
     border-color: var(--primary);
 
     box-shadow: 
-        0 0 10px rgba(0, 191, 255, 0.3),
-        0 0 20px rgba(0, 191, 255, 0.2)
+        0 0 10px rgba(var(--primary-rgb), 0.3),
+        0 0 20px rgba(var(--primary-rgb), 0.2)
 }
 
 /* =================
