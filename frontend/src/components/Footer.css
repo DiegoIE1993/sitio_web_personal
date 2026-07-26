@@ -51,7 +51,7 @@ LINKS
 .footer a {
     color: var(--text-muted);
     text-decoration: none;
-    transition: all 0.25s ease;
+    transition: all var(--transition-base);
 
 }
 
@@ -78,7 +78,7 @@ LINKS
     justify-content: center;
 
     color: var(--text-muted);
-    transition: all 0.3s ease;
+    transition: all var(--transition-base);
 }
 
 .social-icons a:hover {
@@ -117,7 +117,7 @@ LINKS
     cursor: pointer;
 
     box-shadow: 0 0 10px rgba(var(--primary-rgb), 0.1);
-    transition: all 0.3s ease;
+    transition: all var(--transition-base);
 }
 
 .back-to-top:hover {

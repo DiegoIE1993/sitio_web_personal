@@ -76,7 +76,7 @@ BUTTONS
     text-decoration: none;
     font-weight: 600;
 
-    transition: all 0.25s ease;
+    transition: all var(--transition-base);
 }
 
 .btn-primary{
@@ -123,7 +123,7 @@ TECH CARDS
 
     font-weight: 500;
 
-    transition: all 0.3s ease;
+    transition: all var(--transition-base);
 }
 
 .tech-icon {
