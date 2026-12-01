@@ -32,7 +32,7 @@ class ProfileAPIView(APIView):
                 {"detail": "Profile not found"},
                 status=status.HTTP_404_NOT_FOUND
             )
-        serializer = ProfileSerializer(profile)
+        serializer = ProfileSerializer(profile, context={'request': request})
         return Response(serializer.data)
     
     def put(self, request):
@@ -45,9 +45,9 @@ class ProfileAPIView(APIView):
         profile = Profile.objects.first()
         
         if not profile:
-            serializer = ProfileSerializer(data=request.data)
+            serializer = ProfileSerializer(data=request.data, context={'request': request})
         else:
-            serializer = ProfileSerializer(profile, data=request.data)
+            serializer = ProfileSerializer(profile, data=request.data, context={'request': request})
         
         serializer.is_valid(raise_exception=True)
         serializer.save()
