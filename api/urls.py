@@ -7,7 +7,7 @@ router = DefaultRouter()
 
 router.register(r'projects', ProjectViewSet, basename='project')
 router.register(r'certifications',CertificationViewSet, basename='certification')
-router.register(r'messages', MessageViewSet, basename = 'message' )
+router.register(r'messages', MessageViewSet, basename='message')
 
 
 urlpatterns = [

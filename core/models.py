@@ -1,17 +1,18 @@
 from django.db import models
+from django.core.validators import FileExtensionValidator
 
 # Definición de modelos
 #--- Perlfil ---
 class Profile(models.Model):
-    #Definicion de campos del modelo profile
+    # Definición de campos del modelo profile.
     full_name = models.CharField(max_length=100, verbose_name="Nombre Completo")
     role = models.CharField(max_length=100, verbose_name="Profesión")
     biography = models.TextField(verbose_name="Biografía")
-    profile_image = models.ImageField(upload_to='profile/', blank=True, null=True,verbose_name="Foto de Perfil")
-    resume = models.FileField(upload_to='resume/', blank=True, null=True, verbose_name="Hoja de Vida")
-    github = models.URLField(blank=True, null=True, verbose_name="GitHub")
-    linkedin = models.URLField(blank=True, null=True, verbose_name="LinkedIn")
-    email = models.EmailField(blank=True, null=True, verbose_name="Correo Electrónico")
+    profile_image = models.ImageField(upload_to='profile/', blank=True, verbose_name="Foto de Perfil")
+    resume = models.FileField(upload_to='resume/', blank=True, validators=[FileExtensionValidator(allowed_extensions=['pdf'])], verbose_name="Hoja de Vida")
+    github = models.URLField(blank=True, verbose_name="GitHub")
+    linkedin = models.URLField(blank=True, verbose_name="LinkedIn")
+    email = models.EmailField(blank=True, verbose_name="Correo Electrónico")
 
     class Meta:
         verbose_name = "Perfil"

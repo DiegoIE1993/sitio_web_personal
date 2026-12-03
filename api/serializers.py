@@ -4,8 +4,7 @@ from core.models import Profile, Project, Certification, Message
 # Creación de serializer de los diferentes modelos de nuestro proyecto
 
 class ProfileSerializer(serializers.ModelSerializer):
-    profile_image = serializers.ImageField(required=False, allow_null= True)
-    resume = serializers.FileField(required=False, allow_null=True)
+
     class Meta:
         model = Profile
         fields = [

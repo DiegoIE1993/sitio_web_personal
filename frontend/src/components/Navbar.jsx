@@ -26,7 +26,7 @@ function Navbar() {
         <nav className="navbar">
             <div className="navbar-left">
                 <img src={logo} alt="Logo" className="navbar-logo" />
-                <span className="navbar-title">Analitycs</span>
+                <span className="navbar-title">Analytics</span>
             </div>
 
             <div
@@ -42,22 +42,22 @@ function Navbar() {
                     </NavLink>
                 </li>
                 <li>
-                    <NavLink to="/perfil" onClick={() => setOpen(false)}>
+                    <NavLink to="/profile" onClick={() => setOpen(false)}>
                         Sobre mí
                     </NavLink>
                 </li>
                 <li>
-                    <NavLink to="/proyectos" onClick={() => setOpen(false)}>
+                    <NavLink to="/projects" onClick={() => setOpen(false)}>
                         Proyectos
                     </NavLink>
                 </li>
                 <li>
-                    <NavLink to="/certificaciones" onClick={() => setOpen(false)}>
+                    <NavLink to="/certifications" onClick={() => setOpen(false)}>
                         Certificaciones
                     </NavLink>
                 </li>
                 <li>
-                    <NavLink to="/contacto">
+                    <NavLink to="/contact" onClick={() => setOpen(false)}>
                         Contacto
                     </NavLink>
                 </li>
