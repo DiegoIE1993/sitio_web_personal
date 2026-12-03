@@ -9,7 +9,7 @@ function Footer() {
 
                 {/* BRAND */}
                 <div className="footer-brand">
-                    <h3 className="brand-title">Analitycs</h3>
+                    <h3 className="brand-title">Analytics</h3>
                     <p className="brand-description">
                         Portafolio profesional enfocado en análisis estratégico de datos,
                         visualización y desarrollo con Python.
@@ -27,16 +27,16 @@ function Footer() {
                             <NavLink to="/" end>Inicio</NavLink>
                         </li>
                         <li>
-                            <NavLink to="/perfil">Sobre mí</NavLink>
+                            <NavLink to="/profile">Sobre mí</NavLink>
                         </li>
                         <li>
-                            <NavLink to="/proyectos">Proyectos</NavLink>
+                            <NavLink to="/projects">Proyectos</NavLink>
                         </li>
                         <li>
-                            <NavLink to="/certificaciones">Certificaciones</NavLink>
+                            <NavLink to="/certifications">Certificaciones</NavLink>
                         </li>
                         <li>
-                            <NavLink to="/contacto">Contacto</NavLink>
+                            <NavLink to="/contact">Contacto</NavLink>
                         </li>
                     </ul>
                 </div>
@@ -55,7 +55,7 @@ function Footer() {
                         </a>
 
                         <a href="https://www.linkedin.com/in/diego-fernando-ospina-rendon-isds/"
-                           target="_blanK"
+                           target="_blank"
                            rel="noreferrer"
                            aria-label="LinkedIn"
                         >
