@@ -1,25 +1,21 @@
 import { useEffect, useState } from 'react'
 import { getCertifications } from '../services/api'
-import CertificationForm from '../components/CertificationForm'
+
 
 function Certifications() {
   const [certifications, setCertifications] = useState([])
 
-  const loadCertifications = () => {
+
+  useEffect(() => {
     getCertifications().then(data => {
       setCertifications(data)
     })
-  }
-
-  useEffect(() => {
-    loadCertifications()
   }, [])
 
   return (
     <div>
       <h2>Certificaciones</h2>
 
-      <CertificationForm onCreated={loadCertifications} />
 
       <ul>
         {certifications.map(cert => (
