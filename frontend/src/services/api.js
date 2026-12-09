@@ -10,6 +10,9 @@ export async function getProfile() {
 
 export async function getCertifications() {
     const response = await fetch(`${API_URL}/certifications/`)
-    return await response.json()
+    if (!response.ok) {
+        throw new Error(`Error ${response.status} al cargar las certificaciones`)
+    }
+    return response.json()
 }
 
