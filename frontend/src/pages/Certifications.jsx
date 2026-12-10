@@ -1,5 +1,13 @@
 import { useEffect, useState } from 'react'
 import { getCertifications } from '../services/api'
+import {FaAward, FaRegCalendarAlt, FaShieldAlt, FaRegFileAlt} from 'react-icons/fa'
+import './Certifications.css'
+
+function formatDate(isoDate) {
+  const [year, month, day] = isoDate.split('-').map(Number)
+  const date = new Date(year, month -1, day)
+  return date.toLocaleDateString('es-CO', {month: 'long', year: 'numeric'})
+}
 
 
 function Certifications() {
@@ -17,21 +25,53 @@ function Certifications() {
   if (!certifications) return <p>Cargando certificaciones...</p>
 
   return (
-    <div>
-      <h2>Certificaciones</h2>
+    <section className="certifications">
+      <header className="certifications-header">
+        <h1>Certificaciones</h1>
+        <p>Formación continua en datos, nube e inteligencia artificial</p>
+      </header>
 
       {certifications.length === 0 ? (
-        <p>Aún no hay certificaciones registradas.</p>
+        <p className="certifications-empty">Aún no hay certificaciones registradas.</p>
       ) : (
-        <ul>
+        <div className="certifications-grid">
           {certifications.map(cert => (
-            <li key={cert.id}>
-              <strong>{cert.title}</strong> – {cert.institution}
-            </li>
+            <article key={cert.id} className="cert-card">
+              <div className="cert-icon">
+                <FaAward />
+              </div> 
+
+              <div className="cert-heading">
+                <h2>{cert.title}</h2>
+                <p>{cert.institution}</p>
+              </div>
+
+              <p className="cert-date">
+                <FaRegCalendarAlt /> {formatDate(cert.date_obtained)}
+              </p>
+
+              {(cert.credential_url || cert.certificate_file) && (
+                <div className="cert-actions">
+                  {cert.credential_url && (
+                    <a className="cert-btn cert-btn-primary" href={cert.credential_url} target="_blank" rel="noreferrer">
+                      <FaShieldAlt /> Verificar
+                    </a>
+                  )}
+
+                  {cert.certificate_file && (
+                    <a className="cert-btn cert-btn-secondary" href={cert.certificate_file} target="_blank" rel="noreferrer">
+                      <FaRegFileAlt /> Ver certificado
+                    </a>
+                  )}
+
+                </div>
+              )}
+
+            </article>
           ))}
-        </ul>      
+        </div>
       )}
-    </div>
+    </section>
   )
 }
 
