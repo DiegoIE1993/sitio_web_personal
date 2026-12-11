@@ -26,13 +26,11 @@ class ProjectSerializer(serializers.ModelSerializer):
         
 
 class CertificationSerializer(serializers.ModelSerializer):
-    certificate_file = serializers.FileField(required=False, allow_null=True)
-   
-    
+           
     class Meta:
         model = Certification
         fields = [
-            'id', 'title', 'institution', 'date_obtained', 'certificate_file'
+            'id', 'title', 'institution', 'date_obtained', 'certificate_file', 'credential_url'
         ]
         read_only_fields = ['id']
 

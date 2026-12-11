@@ -46,10 +46,16 @@ class Certification(models.Model):
     title = models.CharField(max_length=200, verbose_name="Título")
     institution = models.CharField(max_length=200, verbose_name="Institución")
     date_obtained = models.DateField(verbose_name="Fecha de Obtención")
-    certificate_file = models.FileField(upload_to='certifications/', blank=True, null=True, verbose_name="Archivo del Certificado")
+    certificate_file = models.FileField(
+        upload_to='certifications/', 
+        blank=True,
+        validators=[FileExtensionValidator(allowed_extensions=['pdf', 'png', 'jpg', 'jpeg'])], 
+        verbose_name="Archivo del Certificado",
+    )
+    credential_url = models.URLField(blank=True, verbose_name="Enlace de verificación")
     
     class Meta:
-        ordering = ['-date_obtained']
+        ordering = ['-date_obtained', 'title']
         verbose_name = "Certificación"
         verbose_name_plural = "Certificaciones"
     

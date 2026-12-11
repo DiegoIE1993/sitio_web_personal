@@ -56,10 +56,9 @@ class ProjectViewSet(viewsets.ModelViewSet):
 class CertificationViewSet(viewsets.ModelViewSet):
     queryset = Certification.objects.all()
     serializer_class = CertificationSerializer
-    permission_classes = [permissions.AllowAny]
-    #permission_classes = [IsAdminOrReadOnly]
+    permission_classes = [IsAdminOrReadOnly]
     filter_backends = [filters.OrderingFilter]
-    ordering_fileds = ['date_obtained', 'title']
+    ordering_fields = ['date_obtained', 'title']
     
     
 class MessageViewSet(viewsets.ModelViewSet):
