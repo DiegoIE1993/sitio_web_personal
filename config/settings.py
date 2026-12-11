@@ -148,3 +148,9 @@ UNFOLD = {
     "SITE_TITLE": "Portafolio Admin",
     "SITE_HEADER": "Portafolio",
 }
+
+REST_FRAMEWORK = {
+    'DEFAULT_THROTTLE_RATES': {
+        'contact': '5/hour',
+    },
+}
