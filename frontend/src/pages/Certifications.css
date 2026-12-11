@@ -48,8 +48,8 @@
 }
 
 .cert-actions {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    display: flex;
+    flex-wrap: wrap;
     gap: 0.625rem;
     margin-top: auto;
     padding-top: 0.5rem;
@@ -107,6 +107,8 @@
     padding: 0.6875rem 1rem;
     border-radius: 8px;
     border: 1px solid transparent;
+    flex: 1 1 auto;
+    white-space: nowrap;
     font-size: 0.875rem;
     text-decoration: none;
     transition: background-color var(--transition-base),
