@@ -1,5 +1,7 @@
 import { useState } from 'react'
-import { sendMessage, ApiError } from '../services/api'             
+import { sendMessage, ApiError } from '../services/api' 
+import { FaPaperPlane } from 'react-icons/fa'
+import './Contact.css'          
 
 const INITIAL_FORM = { name: '', email: '', content: '' }
 
@@ -53,69 +55,88 @@ function Contact() {
 
   const sending = status === 'sending'                              
 
-  return (
+    return (
     <section className="contact">
-      <h1>Contacto</h1>
+      <header className="contact-header">
+        <h1>Contacto</h1>
+        <p>¿Tienes un proyecto o una oportunidad? Escríbeme y te responderé pronto.</p>
+      </header>
 
-      <form onSubmit={handleSubmit}>
+      <form className="contact-card" onSubmit={handleSubmit}>
         <div>
-          <label htmlFor="contact-name">Nombre</label>
-          <input
-            id="contact-name"
-            name="name"
-            type="text"
-            value={form.name}
-            onChange={handleChange}
-            required
-            maxLength={100}
-            aria-invalid={Boolean(fieldErrors.name)}
-            aria-describedby={fieldErrors.name ? 'contact-name-error' : undefined}
-          />
-          {fieldErrors.name && <p id="contact-name-error">{fieldErrors.name}</p>}
-        </div>
-
-        <div>
-          <label htmlFor="contact-email">Correo electrónico</label>
-          <input
-            id="contact-email"
-            name="email"
-            type="email"
-            value={form.email}
-            onChange={handleChange}
-            required
-            aria-invalid={Boolean(fieldErrors.email)}
-            aria-describedby={fieldErrors.email ? 'contact-email-error' : undefined}
-          />
-          {fieldErrors.email && <p id="contact-email-error">{fieldErrors.email}</p>}
-        </div>
-
-        <div>
-          <label htmlFor="contact-content">Mensaje</label>
-          <textarea
-            id="contact-content"
-            name="content"
-            value={form.content}
-            onChange={handleChange}
-            required
-            maxLength={2000}
-            rows={6}
-            aria-invalid={Boolean(fieldErrors.content)}
-            aria-describedby={fieldErrors.content ? 'contact-content-error' : undefined}
-          />
-          {fieldErrors.content && <p id="contact-content-error">{fieldErrors.content}</p>}
-        </div>
-
-        <button type="submit" disabled={sending}>
-          {sending ? 'Enviando…' : 'Enviar mensaje'}
-        </button>
-
-        <div aria-live="polite">
-          {status === 'success' && (
-            <p>¡Gracias! Tu mensaje fue enviado. Te responderé pronto.</p>
+          <div className={`field ${fieldErrors.name ? 'field-error' : ''}`}>
+            <input
+              id="contact-name"
+              name="name"
+              type="text"
+              placeholder=" "
+              value={form.name}
+              onChange={handleChange}
+              required
+              maxLength={100}
+              aria-invalid={Boolean(fieldErrors.name)}
+              aria-describedby={fieldErrors.name ? 'contact-name-error' : undefined}
+            />
+            <label htmlFor="contact-name">Nombre</label>
+          </div>
+          {fieldErrors.name && (
+            <p id="contact-name-error" className="field-error-text">{fieldErrors.name}</p>
           )}
         </div>
 
-        {generalError && <p role="alert">{generalError}</p>}
+        <div>
+          <div className={`field ${fieldErrors.email ? 'field-error' : ''}`}>
+            <input
+              id="contact-email"
+              name="email"
+              type="email"
+              placeholder=" "
+              value={form.email}
+              onChange={handleChange}
+              required
+              aria-invalid={Boolean(fieldErrors.email)}
+              aria-describedby={fieldErrors.email ? 'contact-email-error' : undefined}
+            />
+            <label htmlFor="contact-email">Correo electrónico</label>
+          </div>
+          {fieldErrors.email && (
+            <p id="contact-email-error" className="field-error-text">{fieldErrors.email}</p>
+          )}
+        </div>
+
+        <div>
+          <div className={`field ${fieldErrors.content ? 'field-error' : ''}`}>
+            <textarea
+              id="contact-content"
+              name="content"
+              placeholder=" "
+              value={form.content}
+              onChange={handleChange}
+              required
+              maxLength={2000}
+              rows={6}
+              aria-invalid={Boolean(fieldErrors.content)}
+              aria-describedby={fieldErrors.content ? 'contact-content-error' : undefined}
+            />
+            <label htmlFor="contact-content">Mensaje</label>
+          </div>
+          {fieldErrors.content && (
+            <p id="contact-content-error" className="field-error-text">{fieldErrors.content}</p>
+          )}
+        </div>
+
+        <button className="contact-submit" type="submit" disabled={sending}>
+          <FaPaperPlane aria-hidden="true" />
+          {sending ? 'Enviando…' : 'Enviar mensaje'}
+        </button>
+
+        <div className="contact-feedback" aria-live="polite">
+          {status === 'success' && (
+            <p className="contact-success">¡Gracias! Tu mensaje fue enviado. Te responderé pronto.</p>
+          )}
+        </div>
+
+        {generalError && <p className="contact-alert" role="alert">{generalError}</p>}
       </form>
     </section>
   )
