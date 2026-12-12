@@ -36,9 +36,10 @@ class CertificationSerializer(serializers.ModelSerializer):
 
         
 class MessageSerializer(serializers.ModelSerializer):
+    content = serializers.CharField(max_length=2000)
     class Meta:
         model = Message
         fields = [
             'id', 'name', 'email', 'content', 'created_at', 'is_read'
         ]
-        read_only_fields = ['id', 'created_at']
+        read_only_fields = ['id', 'created_at', 'is_read']

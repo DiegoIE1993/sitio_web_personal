@@ -3,6 +3,7 @@ from rest_framework import viewsets, permissions, filters, status
 from rest_framework.decorators import action
 from rest_framework.response import Response
 from rest_framework.views import APIView
+from rest_framework.throttling import ScopedRateThrottle
 
 from core.models import Certification, Message, Profile, Project
 
@@ -74,3 +75,9 @@ class MessageViewSet(viewsets.ModelViewSet):
         
         # Lectura Lista/detalle y cambios solo para los administradores
         return [permissions.IsAdminUser()]
+
+    def get_throttles(self):
+        if self.action == 'create':
+            self.throttle_scope = 'contact'
+            return [ScopedRateThrottle()]
+        return []
