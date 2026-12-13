@@ -23,10 +23,13 @@
     display: flex;
     align-items: center;
     gap: 10px;
+    text-decoration: none;
+    flex-shrink: 0;
 }
 
 .navbar-logo {
     height: 50px;
+    width: 50px;
 }
 
 .navbar-title{
@@ -34,6 +37,20 @@
     font-size: 1.1rem;
     color: var(--primary);
     letter-spacing: 0.5px;
+    white-space: nowrap;
+}
+
+.navbar-brand {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+}
+
+.navbar-tagline {
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
 }
 
 
@@ -47,6 +64,7 @@
     gap: 22px;
     margin: 0;
     padding: 0;
+    white-space: nowrap;
 }
 
 .navbar-menu li {
@@ -102,6 +120,11 @@
 ================== */
 
 @media (max-width: 768px){
+
+    .navbar-logo {
+        height: 42px;
+        width: 42px;
+    }
     .navbar-toggle {
         display: flex;
         align-items: center;

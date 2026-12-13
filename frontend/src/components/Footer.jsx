@@ -9,7 +9,7 @@ function Footer() {
 
                 {/* BRAND */}
                 <div className="footer-brand">
-                    <h3 className="brand-title">Analytics</h3>
+                    <h3 className="brand-title">Diego Ospina</h3>
                     <p className="brand-description">
                         Portafolio profesional enfocado en análisis estratégico de datos,
                         visualización y desarrollo con Python.
@@ -66,7 +66,7 @@ function Footer() {
                 </div>
             </div>
             <div className="footer-bottom">
-                © {new Date().getFullYear()} Analytics | Data Analysis & Business Intelligence
+                © {new Date().getFullYear()} Diego Ospina . Data &amp; Analytics
             </div>
         </footer>
 
