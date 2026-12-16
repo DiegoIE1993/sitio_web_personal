@@ -32,13 +32,17 @@ function Navbar() {
                 </span>
             </Link>
 
-            <div
+            <button
+                type="button"
                 className={`navbar-toggle ${open ? 'open' : ''}`}
                 onClick={() => setOpen(!open)}
-                >
-                ☰    
-            </div>
-            <ul className={`navbar-menu ${open ? 'show' : ''}`}>
+                aria-label= {open ? 'Cerrar menú' : 'Abrir menú'}
+                aria-expanded={open}
+                aria-controls="navbar-menu"
+            >
+                ☰
+            </button>
+            <ul id="navbar-menu" className={`navbar-menu ${open ? 'show' : ''}`}>
                 <li>
                     <NavLink to="/" end onClick={() => setOpen(false)}>
                         Inicio
