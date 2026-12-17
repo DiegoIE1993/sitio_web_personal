@@ -1,15 +1,25 @@
+import { useEffect, useState } from "react";
 import { NavLink } from "react-router-dom";
-import {FaGithub, FaLinkedin} from "react-icons/fa"
+import { FaGithub, FaLinkedin, FaEnvelope} from "react-icons/fa";
+import { getProfile } from "../services/api";
 import "./Footer.css" 
 
 function Footer() {
+    const [profile, setProfile] = useState(null);
+
+    useEffect(() => {
+        getProfile()
+            .then(data => setProfile(data))
+            .catch(err => console.warn('Footer: no se pudo cargar el perfil', err))
+    }, [])
+
     return (
         <footer className="footer">
             <div className="footer-container">
 
                 {/* BRAND */}
                 <div className="footer-brand">
-                    <h3 className="brand-title">Analytics</h3>
+                    <h3 className="brand-title">Diego Ospina</h3>
                     <p className="brand-description">
                         Portafolio profesional enfocado en análisis estratégico de datos,
                         visualización y desarrollo con Python.
@@ -44,29 +54,45 @@ function Footer() {
                 {/* SOCIAL */}
                 <div className="footer-contact">
                     <h4>Contacto Profesional</h4>
-                    <div className="social-icons">
-                        <a 
-                            href="https://github.com/DiegoIE1993"
-                            target="_blank"
-                            rel="noreferrer"
-                            aria-label="GitHub"
-                        >
-                            <FaGithub />
-                        </a>
+                    {profile && (
+                        <div className="social-icons">
+                            {profile.github && (
+                                <a
+                                    href={profile.github}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    aria-label="GitHub"
+                                >
+                                    <FaGithub />
+                                </a>
+                            )}
+                            {profile.linkedin && (
+                                <a
+                                    href={profile.linkedin}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    aria-label="LinkedIn"
+                                >
+                                    <FaLinkedin />  
+                                </a>
+                            )}
 
-                        <a href="https://www.linkedin.com/in/diego-fernando-ospina-rendon-isds/"
-                           target="_blank"
-                           rel="noreferrer"
-                           aria-label="LinkedIn"
-                        >
-                            <FaLinkedin/>
+                            {profile.email && (
+                                <a
+                                    href={`mailto:${profile.email} `}
+                                    aria-label="Correo electrónico"
+                                >
+                                    <FaEnvelope />
+                                </a>
+                            )}
 
-                        </a>
-                    </div>
+                        </div>
+                    )}
+                    
                 </div>
             </div>
             <div className="footer-bottom">
-                © {new Date().getFullYear()} Analytics | Data Analysis & Business Intelligence
+                © {new Date().getFullYear()} Diego Ospina . Data &amp; Analytics
             </div>
         </footer>
 

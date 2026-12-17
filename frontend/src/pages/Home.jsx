@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom"
 import "./Home.css"
 
 import {FaPython, FaDatabase,  FaTable} from "react-icons/fa"
@@ -12,23 +13,25 @@ function Home(){
       <div className="hero-container">
         
         <div className="hero-text">
+          <p className="hero-eyebrow">Hola, soy Diego Ospina</p>
           <h1>
             Transformando datos en <span>decisiones inteligentes</span>
           </h1>
 
-          <p>
-            Analista de datos y desarrollador enfocado en construir soluciones
-            basadas en datos utilizando Python, SQL y herramientas de visualización
+          <p className="hero-description">
+            Ingeniero de Sistemas especializado en Big Data. Diseño soluciones
+            de análisis de datos con Python, SQL y Power BI para convertir
+            información en decisiones de negocio.
           </p>
 
           <div className="hero-buttons">
-            <a href="/projects" className="btn-primary">
+            <Link to="/projects" className="btn-primary">
               Ver Proyectos
-            </a>
+            </Link>
 
-            <a href="/contact" className="btn-secondary">
+            <Link to="/contact" className="btn-secondary">
               Contactar
-            </a>
+            </Link>
           </div>
         </div>
 

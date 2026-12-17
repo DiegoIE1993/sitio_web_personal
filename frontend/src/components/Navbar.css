@@ -13,7 +13,7 @@
 
     padding: 0.5rem 1.5rem;
 
-    background-color: var(--bg-dark);
+    background-color: rgba(15, 17, 23, 0.85);
     border-bottom: 1px solid rgba(var(--primary-rgb), 0.15);
     backdrop-filter: blur(6px);
  
@@ -23,10 +23,13 @@
     display: flex;
     align-items: center;
     gap: 10px;
+    text-decoration: none;
+    flex-shrink: 0;
 }
 
 .navbar-logo {
     height: 50px;
+    width: 50px;
 }
 
 .navbar-title{
@@ -34,6 +37,20 @@
     font-size: 1.1rem;
     color: var(--primary);
     letter-spacing: 0.5px;
+    white-space: nowrap;
+}
+
+.navbar-brand {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+}
+
+.navbar-tagline {
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
 }
 
 
@@ -47,6 +64,7 @@
     gap: 22px;
     margin: 0;
     padding: 0;
+    white-space: nowrap;
 }
 
 .navbar-menu li {
@@ -58,7 +76,8 @@
     text-decoration: none;
     padding: 6px 12px;
     border-radius: 6px;
-    transition: all var(--transition-base);
+    transition: color var(--transition-base),
+                box-shadow var(--transition-base);
 }
 
 /* ==========
@@ -86,9 +105,17 @@
 
 .navbar-toggle {
     display: none;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    background: none;
+    border: none;
+    border-radius: 8px;
     font-size: 1.8rem;
+    line-height: 1;
     cursor: pointer;
-    user-select: none;
     color: var(--primary);
     transition: transform 0.2s ease;
 }
@@ -97,11 +124,23 @@
     transform: scale(1.1);
 }
 
+
+.navbar-toggle:focus-visible {
+    outline: 2px solid var(--primary-glow);
+    outline-offset: 2px;
+}
+
+
 /* ===============
  RESPONSIVE (MOBILE)
 ================== */
 
 @media (max-width: 768px){
+
+    .navbar-logo {
+        height: 42px;
+        width: 42px;
+    }
     .navbar-toggle {
         display: flex;
         align-items: center;
@@ -123,13 +162,17 @@
 
         /*oculto por defecto */
         opacity: 0;
+        visibility:hidden;
         pointer-events: none;
         transform: translateY(-10px);
-        transition: all var(--transition-base);
+        transition: opacity var(--transition-base),
+                    transform var(--transition-base),
+                    visibility var(--transition-base)
         
     }
     .navbar-menu.show{
         opacity: 1;
+        visibility: visible;
         pointer-events: auto;
         transform: translateY(0)
     }

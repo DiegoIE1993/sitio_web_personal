@@ -1,4 +1,4 @@
-import {NavLink} from "react-router-dom";
+import {NavLink, Link} from "react-router-dom";
 import { useState, useEffect } from 'react'
 import logo from "../assets/logo.png";
 import "./Navbar.css"
@@ -24,18 +24,25 @@ function Navbar() {
 
     return (
         <nav className="navbar">
-            <div className="navbar-left">
-                <img src={logo} alt="Logo" className="navbar-logo" />
-                <span className="navbar-title">Analytics</span>
-            </div>
+            <Link to="/" className="navbar-left" onClick={() => setOpen(false)}>
+                <img src={logo} alt="" className="navbar-logo" />
+                <span className="navbar-brand">
+                    <span className="navbar-title">Diego Ospina</span>
+                    <span className="navbar-tagline">Data &amp; Analytics</span>
+                </span>
+            </Link>
 
-            <div
+            <button
+                type="button"
                 className={`navbar-toggle ${open ? 'open' : ''}`}
                 onClick={() => setOpen(!open)}
-                >
-                ☰    
-            </div>
-            <ul className={`navbar-menu ${open ? 'show' : ''}`}>
+                aria-label= {open ? 'Cerrar menú' : 'Abrir menú'}
+                aria-expanded={open}
+                aria-controls="navbar-menu"
+            >
+                ☰
+            </button>
+            <ul id="navbar-menu" className={`navbar-menu ${open ? 'show' : ''}`}>
                 <li>
                     <NavLink to="/" end onClick={() => setOpen(false)}>
                         Inicio
